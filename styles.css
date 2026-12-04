@@ -172,6 +172,155 @@ h1 span {
   line-height: 1.85;
 }
 
+.logic-game {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.logic-game h2,
+.game-result h3 {
+  margin: 0;
+  font-family: "Manrope", sans-serif;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+  font-weight: 600;
+  letter-spacing: -0.04em;
+}
+
+.game-intro {
+  margin: 0.8rem 0 1.5rem;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.8;
+}
+
+.game-panel {
+  max-width: 38rem;
+  padding: clamp(1.25rem, 4vw, 2rem);
+  border: 1px solid var(--line);
+  background: #fff;
+}
+
+.game-progress {
+  margin: 0 0 1rem;
+  color: var(--muted);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.gate-display {
+  display: flex;
+  min-height: 5rem;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  border: 1px solid var(--line);
+  background: var(--paper);
+}
+
+.gate-name {
+  padding: 0.65rem 0.9rem;
+  background: var(--ink);
+  color: #fff;
+  font-family: "Manrope", sans-serif;
+  font-weight: 700;
+}
+
+.gate-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.gate-input {
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.9rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.answer-fieldset {
+  margin: 1.5rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.answer-fieldset legend {
+  margin-bottom: 0.75rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+}
+
+.answer-options {
+  display: flex;
+  gap: 0.75rem;
+}
+
+.answer-button,
+.game-action {
+  min-width: 3.25rem;
+  min-height: 2.75rem;
+  padding: 0.6rem 1rem;
+  border: 1px solid var(--ink);
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+  font: inherit;
+  font-weight: 600;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.answer-button:hover,
+.game-action:hover {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.answer-button[aria-disabled="true"] {
+  cursor: not-allowed;
+  opacity: 0.65;
+}
+
+.game-feedback {
+  margin: 1.25rem 0 0;
+  padding: 0.9rem 1rem;
+  border-left: 3px solid var(--accent);
+  background: var(--paper);
+  color: var(--ink);
+  line-height: 1.7;
+}
+
+.game-feedback[data-result="correct"] {
+  border-left-color: #3e785d;
+}
+
+.game-feedback[data-result="incorrect"] {
+  border-left-color: #ad523e;
+}
+
+.game-action {
+  margin-top: 1rem;
+}
+
+.game-result h3 {
+  font-size: clamp(1.3rem, 2.5vw, 1.6rem);
+}
+
+.game-result p {
+  margin: 0.75rem 0 0;
+  color: var(--muted);
+  line-height: 1.7;
+}
+
+.logic-game [hidden] {
+  display: none !important;
+}
+
 .projects-content {
   width: 100%;
   max-width: 1080px;

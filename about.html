@@ -6,6 +6,7 @@
     <meta name="description" content="Learn about Rashid Balabayov and his interest in mathematics.">
     <title>Rashid Balabayov | About Me</title>
     <link rel="stylesheet" href="styles.css">
+    <script src="logic-gate-challenge.js" defer></script>
   </head>
   <body>
     <div class="page">
@@ -26,6 +27,34 @@
             <p>I love everything connected to math. When I was studying at school, math was the easiest subject for me. That’s why I chose math as my major.</p>
             <p>At university, I have already completed three projects. The second one was special to me because we went to Gabala and explained the code to children. It was a new experience for me.</p>
           </div>
+
+          <section class="logic-game" aria-labelledby="logic-game-title">
+            <h2 id="logic-game-title">Logic Gate Challenge</h2>
+            <p class="game-intro">I built a NOT gate for my first university project. Can you predict its output?</p>
+            <div class="game-panel">
+              <div id="game-play">
+                <p class="game-progress" id="game-progress" aria-live="polite">Round 1 of 3</p>
+                <div class="gate-display" aria-live="polite">
+                  <span class="gate-name" id="gate-name">NOT gate</span>
+                  <div class="gate-inputs" id="gate-inputs"></div>
+                </div>
+                <fieldset class="answer-fieldset" id="answer-fieldset">
+                  <legend>Choose the output</legend>
+                  <div class="answer-options">
+                    <button class="answer-button" type="button" data-output="0" aria-disabled="false">0</button>
+                    <button class="answer-button" type="button" data-output="1" aria-disabled="false">1</button>
+                  </div>
+                </fieldset>
+                <p class="game-feedback" id="game-feedback" role="status" aria-live="polite" hidden></p>
+                <button class="game-action" id="next-round" type="button" hidden>Next gate</button>
+              </div>
+              <div class="game-result" id="game-result" role="status" aria-live="polite" hidden>
+                <h3>Challenge complete!</h3>
+                <p id="game-score"></p>
+                <button class="game-action" id="play-again" type="button">Play again</button>
+              </div>
+            </div>
+          </section>
         </section>
       </main>
 
