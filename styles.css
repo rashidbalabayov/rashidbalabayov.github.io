@@ -152,6 +152,26 @@ h1 span {
   color: var(--accent);
 }
 
+.about-content {
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  padding: 5rem 0 6rem;
+}
+
+.about-copy {
+  display: grid;
+  gap: 1.25rem;
+  margin-top: 2rem;
+}
+
+.about-copy p {
+  margin: 0;
+  color: var(--muted);
+  font-size: clamp(1rem, 1.4vw, 1.15rem);
+  line-height: 1.85;
+}
+
 .portrait-wrap {
   position: relative;
   width: min(100%, 390px);
