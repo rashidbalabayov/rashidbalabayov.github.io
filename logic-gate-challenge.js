@@ -1,37 +1,65 @@
 const gateDefinitions = [
   {
-    name: "NOT",
+    gate: "NOT",
+    project: "Logic Gates",
     inputCount: 1,
+    photo: "assets/Project1_1.jpg",
+    caption:
+      "My part in this project was to build the NOT gate. It has one input, and its output is always the opposite.",
+    hint: "A NOT gate flips its single input.",
     calculate: ([input]) => 1 - input,
-    explain: (inputs, output) =>
-      `A NOT gate flips its input. With an input of ${inputs[0]}, the output is ${output}.`,
   },
   {
-    name: "AND",
+    gate: "AND",
+    project: "Hour of AI",
     inputCount: 2,
-    calculate: ([first, second]) => first && second ? 1 : 0,
-    explain: (inputs, output) =>
-      `An AND gate outputs 1 only when both inputs are 1. With inputs ${inputs[0]} and ${inputs[1]}, the output is ${output}.`,
+    photo: "assets/Project2_1.png",
+    caption:
+      "I introduced ADA University to the students, helped them understand the code, and answered their questions.",
+    hint: "An AND gate outputs 1 only when both inputs are 1.",
+    calculate: ([first, second]) => (first === 1 && second === 1 ? 1 : 0),
   },
   {
-    name: "OR",
+    gate: "OR",
+    project: "Robotics",
     inputCount: 2,
-    calculate: ([first, second]) => first || second ? 1 : 0,
-    explain: (inputs, output) =>
-      `An OR gate outputs 1 when at least one input is 1. With inputs ${inputs[0]} and ${inputs[1]}, the output is ${output}.`,
+    photo: "assets/Project3_2.png",
+    caption:
+      "I helped write the code that controlled our robot’s movements. I also filmed the robot as it moved along the course.",
+    hint: "An OR gate outputs 1 when at least one input is 1.",
+    calculate: ([first, second]) => (first === 1 || second === 1 ? 1 : 0),
   },
 ];
 
-const gamePlay = document.getElementById("game-play");
-const gameProgress = document.getElementById("game-progress");
-const gateName = document.getElementById("gate-name");
-const gateInputs = document.getElementById("gate-inputs");
-const answerFieldset = document.getElementById("answer-fieldset");
+const startButton = document.getElementById("start-game");
+const circuitBoard = document.getElementById("circuit-board");
+const levelNodes = [...document.querySelectorAll(".level-node")];
+const challengeStage = document.getElementById("challenge-stage");
+const roundProgress = document.getElementById("round-progress");
+const roundTitle = document.getElementById("round-title");
+const diagramTitle = document.getElementById("diagram-title");
+const inputNotWire = document.getElementById("input-not-wire");
+const inputNotGroup = document.getElementById("input-not-group");
+const inputNotValue = document.getElementById("input-not-value");
+const inputBGroup = document.getElementById("input-b-group");
+const inputAValue = document.getElementById("input-a-value");
+const inputBValue = document.getElementById("input-b-value");
+const gateSymbolLabel = document.getElementById("gate-symbol-label");
+const gateSymbols = {
+  NOT: document.getElementById("not-symbol"),
+  AND: document.getElementById("and-symbol"),
+  OR: document.getElementById("or-symbol"),
+};
+const outputValue = document.getElementById("output-value");
+const signalPulse = document.querySelector(".signal-pulse");
+const pulseMotion = signalPulse.querySelector("animateMotion");
 const answerButtons = [...document.querySelectorAll(".answer-button")];
 const feedback = document.getElementById("game-feedback");
+const unlockedProjects = document.getElementById("unlocked-projects");
+const unlockedCards = document.getElementById("unlocked-cards");
 const nextRoundButton = document.getElementById("next-round");
-const gameResult = document.getElementById("game-result");
-const gameScore = document.getElementById("game-score");
+const gameComplete = document.getElementById("game-complete");
+const completeTitle = document.getElementById("complete-title");
 const playAgainButton = document.getElementById("play-again");
 
 function createRounds(previousRounds = []) {
@@ -54,34 +82,103 @@ function createRounds(previousRounds = []) {
   });
 }
 
-let rounds = createRounds();
+let rounds = [];
 let currentRound = 0;
-let score = 0;
+let unlockedLevels = new Set();
 let hasAnswered = false;
+
+function renderLevelNodes(isComplete = false) {
+  levelNodes.forEach((node, index) => {
+    const isUnlocked = unlockedLevels.has(index);
+    const isCurrent = !isComplete && index === currentRound;
+    const label = node.querySelector(".node-label").textContent;
+
+    node.classList.toggle("is-unlocked", isUnlocked);
+    node.classList.toggle("is-current", isCurrent);
+    node.setAttribute("aria-label", `${label}, ${isUnlocked ? "unlocked" : isCurrent ? "current level" : "locked"}`);
+
+    if (isCurrent) {
+      node.setAttribute("aria-current", "step");
+    } else {
+      node.removeAttribute("aria-current");
+    }
+  });
+}
 
 function renderRound() {
   const round = rounds[currentRound];
-  const inputNames = round.inputCount === 1 ? ["Input"] : ["Input A", "Input B"];
+  const inputDescription = round.inputCount === 1
+    ? `Input A: ${round.inputs[0]}`
+    : `Input A: ${round.inputs[0]}, Input B: ${round.inputs[1]}`;
 
-  gameProgress.textContent = `Round ${currentRound + 1} of ${rounds.length}`;
-  gateName.textContent = `${round.name} gate`;
-  gateInputs.replaceChildren(
-    ...round.inputs.map((value, index) => {
-      const input = document.createElement("span");
-      input.className = "gate-input";
-      input.textContent = `${inputNames[index]}: ${value}`;
-      return input;
-    }),
-  );
+  roundProgress.textContent = `Round ${currentRound + 1} of ${rounds.length}`;
+  roundTitle.textContent = `${round.gate} gate`;
+  diagramTitle.textContent = `${round.gate} gate circuit. ${inputDescription}. Output unknown.`;
+  inputNotWire.toggleAttribute("hidden", round.inputCount !== 1);
+  inputNotGroup.toggleAttribute("hidden", round.inputCount !== 1);
+  inputNotValue.textContent = String(round.inputs[0]);
+  inputBGroup.toggleAttribute("hidden", round.inputCount !== 2);
+
+  if (round.inputCount === 2) {
+    inputAValue.textContent = String(round.inputs[0]);
+    inputBValue.textContent = String(round.inputs[1]);
+  }
+
+  Object.entries(gateSymbols).forEach(([gate, symbol]) => {
+    symbol.toggleAttribute("hidden", gate !== round.gate);
+  });
+  gateSymbolLabel.textContent = round.gate;
+  outputValue.textContent = "?";
+  signalPulse.classList.remove("is-visible");
+  circuitBoard.classList.remove("is-solved");
   feedback.hidden = true;
   feedback.textContent = "";
-  feedback.removeAttribute("data-result");
   nextRoundButton.hidden = true;
+  unlockedProjects.hidden = unlockedLevels.size === 0;
+  gameComplete.hidden = true;
+  challengeStage.hidden = false;
   hasAnswered = false;
+
   answerButtons.forEach((button) => {
     button.setAttribute("aria-disabled", "false");
   });
+  renderLevelNodes();
 }
+
+function revealProject(round) {
+  const card = document.createElement("article");
+  const title = document.createElement("h4");
+  const image = document.createElement("img");
+  const caption = document.createElement("p");
+
+  card.className = "unlocked-card";
+  title.textContent = round.project;
+  image.src = round.photo;
+  image.alt = `Photo from the ${round.project} project`;
+  caption.textContent = round.caption;
+
+  card.append(title, image, caption);
+  unlockedCards.append(card);
+  unlockedProjects.hidden = false;
+}
+
+function startGame(previousRounds = []) {
+  rounds = createRounds(previousRounds);
+  currentRound = 0;
+  unlockedLevels = new Set();
+  unlockedCards.replaceChildren();
+  startButton.hidden = true;
+  circuitBoard.hidden = false;
+  unlockedProjects.hidden = true;
+  gameComplete.hidden = true;
+  challengeStage.hidden = false;
+  renderRound();
+  window.setTimeout(() => answerButtons[0].focus(), 0);
+}
+
+startButton.addEventListener("click", () => {
+  startGame();
+});
 
 answerButtons.forEach((button) => {
   button.addEventListener("click", () => {
@@ -89,53 +186,54 @@ answerButtons.forEach((button) => {
       return;
     }
 
-    hasAnswered = true;
     const round = rounds[currentRound];
     const selectedOutput = Number(button.dataset.output);
-    const isCorrect = selectedOutput === round.output;
 
-    if (isCorrect) {
-      score += 1;
+    if (selectedOutput !== round.output) {
+      feedback.textContent = `Not quite. ${round.hint} Try again.`;
+      feedback.hidden = false;
+      return;
     }
 
-    feedback.dataset.result = isCorrect ? "correct" : "incorrect";
-    feedback.textContent = isCorrect
-      ? `Correct! ${round.explain(round.inputs, round.output)}`
-      : `Not quite. You chose ${selectedOutput}; the correct output is ${round.output}. ${round.explain(round.inputs, round.output)}`;
-    feedback.hidden = false;
+    hasAnswered = true;
+    outputValue.textContent = String(round.output);
+    diagramTitle.textContent =
+      `${round.gate} gate circuit. Output ${round.output}. ${round.project} level unlocked.`;
+    circuitBoard.classList.add("is-solved");
+    unlockedLevels.add(currentRound);
+    renderLevelNodes();
+    revealProject(round);
 
+    if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      signalPulse.classList.add("is-visible");
+      pulseMotion.beginElement();
+    }
+
+    feedback.textContent =
+      `Correct! ${round.project} unlocked. Read the caption, then choose Next round when you’re ready.`;
+    feedback.hidden = false;
     answerButtons.forEach((answerButton) => {
       answerButton.setAttribute("aria-disabled", "true");
     });
-
-    nextRoundButton.textContent =
-      currentRound === rounds.length - 1 ? "See your score" : "Next gate";
     nextRoundButton.hidden = false;
   });
 });
 
 nextRoundButton.addEventListener("click", () => {
-  if (currentRound < rounds.length - 1) {
-    currentRound += 1;
-    renderRound();
-    window.setTimeout(() => answerButtons[0].focus(), 0);
+  if (currentRound === rounds.length - 1) {
+    challengeStage.hidden = true;
+    nextRoundButton.hidden = true;
+    gameComplete.hidden = false;
+    renderLevelNodes(true);
+    window.setTimeout(() => completeTitle.focus(), 0);
     return;
   }
 
-  gamePlay.hidden = true;
-  gameScore.textContent = `You got ${score} out of ${rounds.length} correct.`;
-  gameResult.hidden = false;
-  window.setTimeout(() => playAgainButton.focus(), 0);
-});
-
-playAgainButton.addEventListener("click", () => {
-  rounds = createRounds(rounds);
-  currentRound = 0;
-  score = 0;
-  gameResult.hidden = true;
-  gamePlay.hidden = false;
+  currentRound += 1;
   renderRound();
   window.setTimeout(() => answerButtons[0].focus(), 0);
 });
 
-renderRound();
+playAgainButton.addEventListener("click", () => {
+  startGame(rounds);
+});

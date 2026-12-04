@@ -30,15 +30,64 @@
 
           <section class="logic-game" aria-labelledby="logic-game-title">
             <h2 id="logic-game-title">Logic Gate Challenge</h2>
-            <p class="game-intro">I built a NOT gate for my first university project. Can you predict its output?</p>
-            <div class="game-panel">
-              <div id="game-play">
-                <p class="game-progress" id="game-progress" aria-live="polite">Round 1 of 3</p>
-                <div class="gate-display" aria-live="polite">
-                  <span class="gate-name" id="gate-name">NOT gate</span>
-                  <div class="gate-inputs" id="gate-inputs"></div>
+            <button class="game-start" id="start-game" type="button">Play: Get to Know Me</button>
+            <div class="circuit-board" id="circuit-board" hidden>
+              <ol class="level-track" aria-label="Game levels">
+                <li class="level-node" data-level="0" aria-label="Logic Gates, locked">
+                  <span class="node-indicator" aria-hidden="true">01</span>
+                  <span class="node-label">Logic Gates</span>
+                </li>
+                <li class="level-node" data-level="1" aria-label="Hour of AI, locked">
+                  <span class="node-indicator" aria-hidden="true">02</span>
+                  <span class="node-label">Hour of AI</span>
+                </li>
+                <li class="level-node" data-level="2" aria-label="Robotics, locked">
+                  <span class="node-indicator" aria-hidden="true">03</span>
+                  <span class="node-label">Robotics</span>
+                </li>
+              </ol>
+
+              <div class="challenge-stage" id="challenge-stage">
+                <p class="round-progress" id="round-progress" aria-live="polite">Round 1 of 3</p>
+                <h3 class="round-title" id="round-title">NOT gate</h3>
+                <div class="diagram-frame">
+                  <svg class="logic-diagram" viewBox="0 0 560 280" role="img" aria-labelledby="diagram-title">
+                    <title id="diagram-title">NOT gate circuit</title>
+                    <g id="input-not-wire">
+                      <path class="wire input-wire" d="M68 140 H190"/>
+                    </g>
+                    <g id="input-b-group" hidden>
+                      <path class="wire input-wire" d="M68 112 H190"/>
+                      <path class="wire input-wire" d="M68 168 H190"/>
+                      <text class="wire-label" x="16" y="119">A</text>
+                      <text class="wire-value" id="input-a-value" x="45" y="119">1</text>
+                      <text class="wire-label" x="16" y="175">B</text>
+                      <text class="wire-value" id="input-b-value" x="45" y="175">0</text>
+                    </g>
+                    <g id="input-not-group">
+                      <text class="wire-label" x="16" y="147">A</text>
+                      <text class="wire-value" id="input-not-value" x="45" y="147">1</text>
+                    </g>
+                    <path class="wire output-wire" d="M353 140 H490"/>
+                    <g class="gate-symbol" id="not-symbol">
+                      <path class="gate-shape" d="M190 82 L190 198 L330 140 Z"/>
+                      <circle class="gate-shape" cx="343" cy="140" r="10"/>
+                    </g>
+                    <g class="gate-symbol" id="and-symbol" hidden>
+                      <path class="gate-shape" d="M190 82 H260 A70 58 0 0 1 260 198 H190 Z"/>
+                      <path class="wire gate-connector" d="M330 140 H353"/>
+                    </g>
+                    <g class="gate-symbol" id="or-symbol" hidden>
+                      <path class="gate-shape" d="M190 82 Q230 140 190 198 Q285 192 353 140 Q285 88 190 82 Z"/>
+                    </g>
+                    <text class="gate-label" id="gate-symbol-label" x="270" y="245">NOT</text>
+                    <text class="output-value" id="output-value" x="520" y="149">?</text>
+                    <circle class="signal-pulse" cx="0" cy="0" r="7" aria-hidden="true">
+                      <animateMotion begin="indefinite" dur="0.65s" fill="freeze" path="M353 140 H490"/>
+                    </circle>
+                  </svg>
                 </div>
-                <fieldset class="answer-fieldset" id="answer-fieldset">
+                <fieldset class="answer-fieldset">
                   <legend>Choose the output</legend>
                   <div class="answer-options">
                     <button class="answer-button" type="button" data-output="0" aria-disabled="false">0</button>
@@ -46,12 +95,21 @@
                   </div>
                 </fieldset>
                 <p class="game-feedback" id="game-feedback" role="status" aria-live="polite" hidden></p>
-                <button class="game-action" id="next-round" type="button" hidden>Next gate</button>
               </div>
-              <div class="game-result" id="game-result" role="status" aria-live="polite" hidden>
-                <h3>Challenge complete!</h3>
-                <p id="game-score"></p>
-                <button class="game-action" id="play-again" type="button">Play again</button>
+
+              <section class="unlocked-projects" id="unlocked-projects" aria-labelledby="unlocked-title" hidden>
+                <h3 id="unlocked-title">Projects unlocked</h3>
+                <div class="unlocked-cards" id="unlocked-cards"></div>
+                <button class="game-action" id="next-round" type="button" hidden>Next round</button>
+              </section>
+
+              <div class="game-complete" id="game-complete" aria-labelledby="complete-title" hidden>
+                <h3 id="complete-title" tabindex="-1">All three levels unlocked!</h3>
+                <p>You’ve completed the Logic Gate Challenge. Explore the project page to see more.</p>
+                <div class="complete-actions">
+                  <a class="game-action game-link" id="view-projects" href="projects.html">View my projects</a>
+                  <button class="game-action" id="play-again" type="button">Play again</button>
+                </div>
               </div>
             </div>
           </section>
